@@ -2,204 +2,288 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-const tracks = [
+const services = [
   {
-    label: 'Practice 01',
-    audience: 'For businesses',
-    title: 'Product Development',
-    summary: 'Web applications, APIs, cloud infrastructure, DevOps automation and AI integrations built by practising engineers.',
-    points: ['Discovery to deployment', 'Clear milestones and ownership', 'Secure, maintainable code'],
+    title: 'Software Development',
+    text: 'Custom websites, web applications, business management systems and software solutions built around your requirements.',
+    chips: ['Websites', 'Web Apps', 'Business Software'],
     href: `${base}software-development/`,
-    cta: 'Explore product development',
-    tone: 'dev',
   },
   {
-    label: 'Practice 02',
-    audience: 'For learners',
     title: 'IT Training',
-    summary: 'Live instructor-led courses with hands-on labs, real projects, internships and placement support for real roles.',
-    points: ['Weekday and weekend batches', 'Projects you can show', 'Placement and hiring mentor'],
+    text: 'Practical, mentor-led training programs designed to develop technical skills through coding, projects, labs and real-world application.',
+    chips: ['Courses', 'Workshops', 'Internships'],
     href: `${base}courses/`,
-    cta: 'Explore IT training',
-    tone: 'training',
   },
 ];
 
-const deliverables = [
-  { title: 'Discovery brief', text: 'Goals, users, constraints and success criteria documented before build work starts.' },
-  { title: 'Design plan', text: 'Wireframes, architecture and a milestone-based delivery plan your team can review.' },
-  { title: 'Production codebase', text: 'Reviewed, tested and documented code you own, with clear handover notes.' },
-  { title: 'Launch and support', text: 'Deployment, monitoring and a defined path for fixes and future enhancements.' },
+const softwareServices = [
+  { title: 'Website Development', text: 'Business websites, corporate websites, landing pages and responsive web design.' },
+  { title: 'Web Application Development', text: 'Custom applications, portals, dashboards and web-based platforms.' },
+  { title: 'Business Management Software', text: 'Billing, inventory, student management, attendance, reporting and workflow systems.' },
+  { title: 'API & Database Solutions', text: 'Backend development, database design, API development and system integration.' },
 ];
 
-const devFlow = [
-  { no: '01', title: 'Discover', text: 'Goals, users, constraints and success criteria.' },
-  { no: '02', title: 'Design', text: 'Architecture, wireframes and a milestone plan.' },
-  { no: '03', title: 'Build', text: 'Agile sprints with reviews, tests and updates.' },
-  { no: '04', title: 'Launch', text: 'Deployment, monitoring and future enhancements.' },
+const developmentApproach = [
+  'Understand your business requirements',
+  'Plan the application and workflow',
+  'Design and develop the solution',
+  'Test and deploy the application',
+  'Provide technical support and enhancements',
 ];
 
-const engagements = [
+const trainingAreas = [
+  { title: 'Programming & Development', text: 'Python, Java, C, C++, JavaScript and Full Stack Development.' },
+  { title: 'Cloud & DevOps', text: 'AWS, Cloud Computing, Linux, Docker, Git, CI/CD and deployment.' },
+  { title: 'AI & Data Technologies', text: 'Data Science, Machine Learning, AI applications, analytics and Python.' },
+  { title: 'Cybersecurity & Emerging Technologies', text: 'Network security, security tools, practical labs and modern IT concepts.' },
+];
+
+const audiences = [
+  'Students: Build programming foundations and project skills.',
+  'Graduates: Develop job-oriented technical skills.',
+  'Professionals: Upgrade skills and learn new technologies.',
+  'Institutions: Conduct workshops, FDPs and value-added courses.',
+];
+
+const institutional = [
+  { title: 'Industry-Oriented Workshops', text: '1 to 3-day technical workshops on emerging technologies, tools and application development.' },
+  { title: 'Internship Programs', text: 'Structured internships with practical assignments, project development, mentor guidance and technical exposure.' },
+  { title: 'Faculty Development Programs', text: 'Technical FDPs designed to help faculty learn modern technologies and tools.' },
+  { title: 'Project Mentoring', text: 'Guidance for academic projects, capstone projects, application development and implementation.' },
+];
+
+const selectedWork = [
   {
     title: 'Operations dashboard',
-    outcome: 'Clear role-based views for teams that relied on scattered spreadsheets.',
-    stack: 'Web app · API · Access control',
+    text: 'Role-based workflow, reporting and access control built as a phased web application.',
+    stack: 'Web app · API · Database',
   },
   {
     title: 'Document assistant',
-    outcome: 'Cited answers from company PDFs instead of manual document searching.',
+    text: 'RAG assistant over PDFs with citations and controlled access to company documents.',
     stack: 'RAG · Vector search · Auth',
   },
   {
-    title: 'Pipeline modernisation',
-    outcome: 'Repeatable deployments replacing manual, error-prone release steps.',
-    stack: 'Containers · CI/CD · Tests',
+    title: 'Business automation',
+    text: 'Attendance, reporting and workflow processes designed to reduce manual follow-up.',
+    stack: 'Business software · Reports',
   },
 ];
 
-const proof = [
-  { label: 'Engineering standard', title: 'Production-first thinking', text: 'Software is designed for security, maintainability and clear documentation from day one.' },
-  { label: 'Learning standard', title: 'Project-first teaching', text: 'Learners build dashboards, deployments and intelligent assistants instead of only watching lectures.' },
-  { label: 'Outcome standard', title: 'Support after delivery', text: 'Clients get a support path; learners get a hiring mentor and a practical 90-day plan.' },
+const technologies = [
+  { title: 'Development', items: 'Python · JavaScript · React · Node.js · HTML · CSS · Tailwind CSS' },
+  { title: 'Backend & Databases', items: 'Flask · Express.js · REST APIs · PostgreSQL · MySQL' },
+  { title: 'Cloud & DevOps', items: 'AWS · Docker · Git · GitHub · Linux · CI/CD' },
+  { title: 'Data & AI', items: 'Python · Pandas · Machine Learning · Power BI · AI Applications' },
+];
+
+const reasons = [
+  { title: 'Practical Approach', text: 'We focus on implementation, coding, testing and actual working projects.' },
+  { title: 'Requirement-Based Solutions', text: 'We design software and training programs based on your requirements and goals.' },
+  { title: 'Mentor-Guided Learning', text: 'Get guidance while working through concepts, implementation and technical challenges.' },
+  { title: 'Development to Deployment', text: 'Learn and build with practical exposure to tools, development workflows and deployment.' },
+];
+
+const howWeWork = [
+  { no: '01', title: 'Understand', text: 'We understand your business requirements, learning goals or institutional needs.' },
+  { no: '02', title: 'Plan', text: 'We define the scope, technologies, workflow, timelines and approach.' },
+  { no: '03', title: 'Build & Learn', text: 'We develop the solution or deliver training through practical implementation.' },
+  { no: '04', title: 'Deliver', text: 'We complete, test, deploy or evaluate the work and provide the next steps.' },
+];
+
+const feedback = [
+  { quote: 'The AWS labs on VPC and IAM helped me design and deploy a production-ready architecture.', who: 'Harish Kumar', role: 'Cloud Engineer' },
+  { quote: 'Python, Pandas and model building gave me true end-to-end data science skills.', who: 'Vikram Rao', role: 'Data Analyst' },
+  { quote: 'Docker, Kubernetes and CI/CD practice made real deployments feel easy.', who: 'Neha Sharma', role: 'DevOps Engineer' },
 ];
 ---
 <BaseLayout
-  title="AR INFOTEK | Product Development & IT Training"
-  description="AR INFOTEK builds products for businesses and delivers live, mentor-led IT training for learners."
+  title="AR INFOTEK | Software Development & IT Training"
+  description="AR INFOTEK builds practical software solutions for businesses and delivers industry-focused IT training for students, graduates and professionals."
 >
   <section class="hero hero-home">
     <div class="container hero-grid">
       <div>
-        <span class="tag">One company · Two focused practices</span>
-        <h1>Build the product. Build the people.</h1>
-        <p>AR INFOTEK helps businesses ship software and helps learners build job-ready technology skills. Two dedicated teams, two clear outcomes, one engineering standard.</p>
+        <span class="tag">Software Development | IT Training</span>
+        <h1>Building Software. Developing Skills.</h1>
+        <p>We build practical software solutions for businesses and deliver industry-focused IT training for students, graduates, and professionals.</p>
+        <p>From custom web applications and business automation to hands-on technology training, AR INFOTEK helps businesses grow and people build their careers.</p>
         <div class="hero-choice">
-          <a class="choice-btn" href="#product-spotlight">
-            <strong>I need a product built</strong>
-            <span>For businesses</span>
-          </a>
-          <a class="choice-btn choice-training" href="#training-strip">
-            <strong>I want to learn a skill</strong>
-            <span>For learners</span>
-          </a>
+          <a class="choice-btn" href="#software-development"><strong>Explore Software Development</strong><span>For businesses</span></a>
+          <a class="choice-btn choice-training" href="#it-training"><strong>Explore IT Training</strong><span>For learners</span></a>
         </div>
-        <div class="hero-actions small">
-          <a class="btn ghost" href={`${base}contact/`}>Talk to us</a>
-        </div>
-        <p class="hero-note">Different outcomes. One engineering standard.</p>
+        <p class="location-line">Hosur, Tamil Nadu, India — Serving businesses, students and professionals</p>
       </div>
 
-      <div class="practice-preview" aria-label="AR INFOTEK practices">
+      <div class="practice-preview" aria-label="AR INFOTEK verticals">
         <div class="preview-row preview-dev">
-          <span class="preview-tag">Practice 01</span>
-          <strong>Product Development</strong>
-          <small>For businesses that need software shipped</small>
+          <span class="preview-tag">Vertical 01</span>
+          <strong>Software Development</strong>
+          <small>Websites · Web Apps · Business Software</small>
         </div>
         <div class="preview-row preview-training">
-          <span class="preview-tag">Practice 02</span>
+          <span class="preview-tag">Vertical 02</span>
           <strong>IT Training</strong>
-          <small>For learners who need real skills and roles</small>
+          <small>Courses · Workshops · Internships</small>
         </div>
-        <p class="preview-footer">Dedicated teams · Clear ownership · No mixed messaging</p>
+        <p class="preview-footer">Two equally important verticals · One technology company</p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="tracks">
+  <section class="section" id="what-we-do">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Choose a practice</span>
-        <h2>Two tracks. Each built for a specific outcome.</h2>
-        <p>Pick the path that matches your goal. Navigation, forms and support change with your choice so you only see what matters.</p>
+        <span class="eyebrow">What We Do</span>
+        <h2>Technology Solutions. Practical Learning.</h2>
       </div>
-      <div class="track-grid">
-        {tracks.map((track) => (
-          <div class={`track-card ${track.tone}`}>
-            <div class="track-top">
-              <span>{track.label}</span>
-              <span class="track-audience">{track.audience}</span>
+      <div class="grid two">
+        {services.map((service) => (
+          <div class="card service-card">
+            <h3>{service.title}</h3>
+            <p>{service.text}</p>
+            <div class="chip-row">
+              {service.chips.map((chip) => <span>{chip}</span>)}
             </div>
-            <h3>{track.title}</h3>
-            <p>{track.summary}</p>
-            <ul class="checks">
-              {track.points.map((point) => <li>{point}</li>)}
-            </ul>
-            <a class="btn" href={track.href}>{track.cta}</a>
+            <a class="btn outline" href={service.href}>Explore {service.title}</a>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="product-spotlight">
-    <div class="container split-section">
-      <div>
-        <span class="eyebrow">Product development</span>
-        <h2>From idea to production, with one accountable team.</h2>
-        <p>We take ownership across discovery, design, engineering, deployment and support. Every project runs with clear milestones and transparent progress updates.</p>
-        <div class="model-row">
-          <span>Fixed scope</span>
-          <span>Dedicated team</span>
-          <span>Consultation</span>
-        </div>
-        <div class="hero-actions">
-          <a class="btn" href={`${base}contact/`}>Book a discovery call</a>
-          <a class="btn blue" href={`${base}software-development/`}>See product services</a>
-        </div>
+  <section class="section alt" id="software-development">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Software Development</span>
+        <h2>Software That Solves Real Business Problems.</h2>
+        <p>We develop reliable, user-friendly software that helps businesses manage operations, improve workflows, and serve customers better. Whether you need a new website, a business application, or a system to automate your daily processes, we build solutions around your needs.</p>
       </div>
-      <div class="deliverables">
-        {deliverables.map((item) => (
-          <div class="deliverable">
-            <strong>{item.title}</strong>
-            <p>{item.text}</p>
-          </div>
+      <div class="grid four">
+        {softwareServices.map((item) => (
+          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
         ))}
+      </div>
+      <div class="split-section approach-layout">
+        <div>
+          <h3>Our Development Approach</h3>
+          <ol class="number-list">
+            {developmentApproach.map((item) => <li>{item}</li>)}
+          </ol>
+        </div>
+        <div class="card cta-inline">
+          <h3>Need a software solution?</h3>
+          <p>Tell us what your business needs to manage, automate or improve.</p>
+          <a class="btn" href={`${base}contact/`}>Discuss Your Software Requirement</a>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="container flow-wrap">
-      <div class="flow-grid">
-        {devFlow.map((step) => (
-          <div class="flow-step">
-            <span class="step-no">{step.no}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </div>
+  <section class="section" id="it-training">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">IT Training</span>
+        <h2>Learn Technology by Building.</h2>
+        <p>Our training programs focus on practical skills, guided implementation and project-based learning. We help students and professionals develop the technical knowledge and confidence needed to work with modern technologies.</p>
+      </div>
+      <div class="grid four">
+        {trainingAreas.map((item) => (
+          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
         ))}
       </div>
+      <div class="split-section approach-layout">
+        <div>
+          <h3>Training for Every Stage</h3>
+          <ul class="checks audience-list">
+            {audiences.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="card cta-inline">
+          <h3>Ready to learn by building?</h3>
+          <p>Choose a practical program, workshop or internship track.</p>
+          <a class="btn" href={`${base}courses/`}>Explore Training Programs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="workshops-internships">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Workshops, Internships & Institutional Programs</span>
+        <h2>Industry-Oriented Learning Experiences.</h2>
+        <p>We work with students and educational institutions to deliver practical technology programs that complement academic learning and prepare participants for real development environments.</p>
+      </div>
+      <div class="grid four">
+        {institutional.map((item) => (
+          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
+        ))}
+      </div>
+      <div class="hero-actions"><a class="btn" href={`${base}workshops/`}>Explore Workshops & Internships</a></div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Representative engagement patterns</span>
-        <h2>Proof lives in the work, not just the pitch.</h2>
-        <p>These are example problem patterns and the outputs we design for. Read the full pattern notes on the case studies page.</p>
+        <span class="eyebrow">Selected Software Work</span>
+        <h2>Representative engagement patterns.</h2>
+        <p>Example problem patterns and the outputs we design for. Detailed pattern notes are on the case studies page.</p>
       </div>
       <div class="grid three">
-        {engagements.map((item) => (
+        {selectedWork.map((item) => (
           <div class="card engagement-card">
             <h3>{item.title}</h3>
-            <div class="engagement-outcome">{item.outcome}</div>
+            <div class="engagement-outcome">{item.text}</div>
             <span class="engagement-stack">{item.stack}</span>
-            <p><a href={`${base}case-studies/`}>Read the pattern →</a></p>
+            <p><a href={`${base}case-studies/`}>View case pattern →</a></p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="training-strip">
-    <div class="container training-strip">
-      <div>
-        <span class="eyebrow">IT training</span>
-        <h2>Live, mentor-led learning with real projects.</h2>
-        <p>Cloud, DevOps, Data Science, AI/ML and Cybersecurity. Weekday and weekend batches, capstone projects and placement support.</p>
+  <section class="section alt" id="technologies">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Our Technologies</span>
+        <h2>Working with Modern Technologies.</h2>
+        <p>Technology stacks selected based on project requirements and training objectives.</p>
       </div>
-      <div class="hero-actions">
-        <a class="btn" href={`${base}courses/`}>Explore IT training</a>
-        <a class="btn outline" href={`${base}batches/`}>Upcoming batches</a>
+      <div class="grid four">
+        {technologies.map((item) => (
+          <div class="card tech-card"><h3>{item.title}</h3><p class="tech-list">{item.items}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why-ar-infotek">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why AR INFOTEK?</span>
+        <h2>Practical Technology. Real Implementation.</h2>
+      </div>
+      <div class="grid four">
+        {reasons.map((item) => (
+          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="how-we-work">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How We Work</span>
+        <h2>From Requirements to Results.</h2>
+      </div>
+      <div class="grid four">
+        {howWeWork.map((step) => (
+          <div class="flow-step"><span class="step-no">{step.no}</span><h3>{step.title}</h3><p>{step.text}</p></div>
+        ))}
       </div>
     </div>
   </section>
@@ -207,17 +291,12 @@ const proof = [
   <section class="section">
     <div class="container">
       <div class="section-head center">
-        <span class="eyebrow">Why AR INFOTEK</span>
-        <h2>Standards that travel across both practices.</h2>
-        <p>Whether we are shipping a product or training a learner, the same engineering discipline shapes the work.</p>
+        <span class="eyebrow">Learner Feedback</span>
+        <h2>Practical work builds confidence.</h2>
       </div>
-      <div class="grid three proof-grid">
-        {proof.map((item) => (
-          <div class="card">
-            <span class="proof-label">{item.label}</span>
-            <div class="proof-title">{item.title}</div>
-            <p>{item.text}</p>
-          </div>
+      <div class="grid three">
+        {feedback.map((item) => (
+          <div class="card"><p class="quote">“{item.quote}”</p><div class="who">{item.who}</div><p class="small">{item.role}</p></div>
         ))}
       </div>
     </div>
@@ -226,14 +305,17 @@ const proof = [
   <section class="section alt">
     <div class="container cta-panel">
       <div>
-        <span class="eyebrow">Start a conversation</span>
-        <h2>Have a product idea? Let's scope it.</h2>
-        <p>Tell us what you want to build and we will map the discovery, delivery plan and next step. Looking for training instead? Explore the courses track.</p>
+        <span class="eyebrow">Final CTA</span>
+        <h2>Have an Idea? Need a Skill?</h2>
+        <p>Whether you are a business looking for a software solution, a student planning your IT career, or an institution looking for technical training, AR INFOTEK is ready to work with you.</p>
       </div>
       <div class="hero-actions">
-        <a class="btn" href={`${base}contact/`}>Book a discovery call</a>
-        <a class="btn outline" href={`${base}courses/`}>Explore IT training</a>
+        <a class="btn" href={`${base}contact/`}>Start a Software Project</a>
+        <a class="btn outline" href={`${base}courses/`}>Find Your Training Program</a>
       </div>
+    </div>
+    <div class="container closing-brand">
+      <strong>AR INFOTEK</strong> · Software Development & IT Training · Hosur, Tamil Nadu, India
     </div>
   </section>
 </BaseLayout>
