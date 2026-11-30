@@ -66,6 +66,7 @@ p { color: var(--muted); }
   padding: 1.6rem;
   box-shadow: 0 10px 30px rgba(15, 23, 42, .05);
 }
+.grid > .card { height: 100%; }
 .card h3 { font-size: 1.2rem; }
 .card p { font-size: .95rem; }
 .entity-card { border-top: 5px solid var(--primary); }
@@ -341,9 +342,9 @@ td { font-size: .95rem; color: var(--muted); }
 .training-strip p { max-width: 40rem; }
 
 .location-line { margin-top: 1rem; font-size: .82rem; font-weight: 800; color: #bfdbfe; }
-.service-card { border-top: 4px solid var(--primary); }
+.service-card { display: flex; flex-direction: column; height: 100%; border-top: 4px solid var(--primary); }
 .service-card:nth-child(2) { border-top-color: var(--accent); }
-.service-card .btn { margin-top: 1rem; }
+.service-card .btn { margin-top: auto; }
 .chip-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0; }
 .chip-row span { background: #eff6ff; color: var(--primary); border-radius: 999px; padding: .3rem .75rem; font-size: .76rem; font-weight: 800; }
 .approach-layout { margin-top: 2.5rem; }
