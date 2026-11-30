@@ -340,6 +340,35 @@ td { font-size: .95rem; color: var(--muted); }
 .training-strip h2 { max-width: 20ch; }
 .training-strip p { max-width: 40rem; }
 
+.location-line { margin-top: 1rem; font-size: .82rem; font-weight: 800; color: #bfdbfe; }
+.service-card { border-top: 4px solid var(--primary); }
+.service-card:nth-child(2) { border-top-color: var(--accent); }
+.service-card .btn { margin-top: 1rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0; }
+.chip-row span { background: #eff6ff; color: var(--primary); border-radius: 999px; padding: .3rem .75rem; font-size: .76rem; font-weight: 800; }
+.approach-layout { margin-top: 2.5rem; }
+.number-list { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.number-list li { counter-increment: step; position: relative; padding-left: 2.8rem; color: var(--muted); }
+.number-list li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: var(--primary);
+  font-size: .75rem;
+  font-weight: 900;
+}
+.cta-inline { background: #fff; }
+.audience-list li { color: var(--muted); }
+.tech-card .tech-list { color: var(--dark); font-weight: 700; }
+.closing-brand { margin-top: 1.2rem; text-align: center; font-size: .85rem; color: #cbd5e1; }
+
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-home h1 { max-width: none; }
@@ -358,4 +387,5 @@ td { font-size: .95rem; color: var(--muted); }
   .flow-grid { grid-template-columns: 1fr; }
   .training-strip { padding: 1.5rem; }
   .cta-panel { padding: 1.6rem; }
+  .closing-brand { text-align: left; }
 }
