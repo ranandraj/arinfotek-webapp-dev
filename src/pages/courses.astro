@@ -7,20 +7,49 @@ const courses = [
   { title: 'Cloud & DevOps', slug: 'cloud-devops', duration: '12 weeks', text: 'Linux, Docker, Kubernetes, Terraform, GitHub Actions and end-to-end CI/CD pipelines.' },
   { title: 'Cybersecurity', slug: 'cybersecurity', duration: '10 weeks', text: 'Network security, SIEM, threat modelling, vulnerability assessment and Blue Team labs.' },
 ];
+const areas = [
+  { title: 'Programming & Development', text: 'Python, Java, C, C++, JavaScript and Full Stack Development.' },
+  { title: 'Cloud & DevOps', text: 'AWS, Cloud Computing, Linux, Docker, Git, CI/CD and deployment.' },
+  { title: 'AI & Data Technologies', text: 'Data Science, Machine Learning, AI applications, analytics and Python.' },
+  { title: 'Cybersecurity & Emerging Technologies', text: 'Network security, security tools, practical labs and modern IT concepts.' },
+];
+const audiences = [
+  'Students: Build programming foundations and project skills.',
+  'Graduates: Develop job-oriented technical skills.',
+  'Professionals: Upgrade skills and learn new technologies.',
+  'Institutions: Conduct workshops, FDPs and value-added courses.',
+];
 ---
-<BaseLayout title="Courses | AR INFOTEK" description="Live instructor-led IT training courses in cloud, DevOps, data science and security.">
+<BaseLayout title="IT Training | AR INFOTEK" description="Practical, mentor-led IT training programs in programming, cloud, DevOps, data, AI and cybersecurity.">
   <section class="hero">
     <div class="container">
       <span class="tag">IT Training</span>
-      <h1>In-demand tech skills, taught live</h1>
-      <p>Small cohorts, practical projects and mentor support. Weekday and weekend batches.</p>
+      <h1>Learn Technology by Building.</h1>
+      <p>Practical, mentor-led training programs designed to develop technical skills through coding, projects, labs and real-world application.</p>
       <div class="hero-actions">
         <a class="btn" href={`${base}signup/student/`}>Join as a student</a>
         <a class="btn ghost" href={`${base}batches/`}>View upcoming batches</a>
       </div>
     </div>
   </section>
+
   <section class="section">
+    <div class="container">
+      <h2>Training areas</h2>
+      <div class="grid four">
+        {areas.map((item) => (
+          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
+        ))}
+      </div>
+      <h2 style="margin-top:3rem">Training for Every Stage</h2>
+      <ul class="checks">
+        {audiences.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="hero-actions"><a class="btn outline" href={`${base}workshops/`}>Workshops & institutional programs</a></div>
+    </div>
+  </section>
+
+  <section class="section alt">
     <div class="container">
       <h2>Course catalog</h2>
       <div class="grid two">
@@ -37,17 +66,6 @@ const courses = [
             <a class="btn outline" href={`${base}courses/${course.slug}/`}>View syllabus & fees</a>
           </div>
         ))}
-      </div>
-    </div>
-  </section>
-  <section class="section alt">
-    <div class="container">
-      <h2>How the program works</h2>
-      <div class="grid four">
-        <div class="card"><span class="tag">01</span><h3>Counselling</h3><p>Choose the right track based on your background and career goal.</p></div>
-        <div class="card"><span class="tag">02</span><h3>Live classes</h3><p>Attend interactive sessions and work through guided labs.</p></div>
-        <div class="card"><span class="tag">03</span><h3>Capstone</h3><p>Build and present a project that solves a real problem.</p></div>
-        <div class="card"><span class="tag">04</span><h3>Placement</h3><p>Work with a hiring mentor on profile, interviews and applications.</p></div>
       </div>
       <div class="hero-actions"><a class="btn" href={`${base}pricing/`}>See pricing</a><a class="btn outline" href={`${base}placement/`}>Placement support</a></div>
     </div>
