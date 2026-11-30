@@ -3,7 +3,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const year = new Date().getFullYear();
 const path = Astro.url.pathname;
 const relativePath = path.startsWith(base) ? `/${path.slice(base.length)}` : path;
-const trainingPrefixes = ['/courses/', '/batches/', '/internship/', '/placement/', '/testimonials/', '/faq/', '/blog/', '/signup/student/', '/login/student/', '/dashboard/student/'];
+const trainingPrefixes = ['/courses/', '/batches/', '/internship/', '/workshops/', '/placement/', '/testimonials/', '/faq/', '/blog/', '/signup/student/', '/login/student/', '/dashboard/student/'];
 const developmentPrefixes = ['/software-development/', '/case-studies/', '/signup/customer/', '/login/customer/', '/dashboard/customer/', '/contact/'];
 const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
   ? 'training'
@@ -15,8 +15,9 @@ const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
   <div class="container footer-grid">
     <div>
       <h4>AR INFOTEK</h4>
-      <p class="small">Product development and practical, mentor-led IT training.</p>
+      <p class="small">Software development and practical, mentor-led IT training.</p>
       <p class="small">admissions@arinfotek.co.in<br />+91-9487107253</p>
+      <p class="small"><a href={`${base}about/`}>About AR INFOTEK</a></p>
     </div>
 
     {mode !== 'development' && (
@@ -24,7 +25,8 @@ const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
         <h4>IT Training</h4>
         <p class="small"><a href={`${base}courses/`}>Courses</a></p>
         <p class="small"><a href={`${base}batches/`}>Upcoming batches</a></p>
-        <p class="small"><a href={`${base}internship/`}>Internship</a></p>
+        <p class="small"><a href={`${base}internship/`}>Internships</a></p>
+        <p class="small"><a href={`${base}workshops/`}>Workshops & FDPs</a></p>
         <p class="small"><a href={`${base}placement/`}>Placement & Hiring</a></p>
         <p class="small"><a href={`${base}testimonials/`}>Testimonials</a></p>
         <p class="small"><a href={`${base}faq/`}>FAQ</a></p>
@@ -34,8 +36,8 @@ const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
 
     {mode !== 'training' && (
       <div>
-        <h4>Product Development</h4>
-        <p class="small"><a href={`${base}software-development/`}>Product Development</a></p>
+        <h4>Software Development</h4>
+        <p class="small"><a href={`${base}software-development/`}>Software Development</a></p>
         <p class="small"><a href={`${base}case-studies/`}>Case Studies</a></p>
         <p class="small"><a href={`${base}pricing/`}>Pricing</a></p>
         <p class="small"><a href={`${base}contact/`}>Request a quote</a></p>
@@ -45,8 +47,9 @@ const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
     {mode === 'home' && (
       <div>
         <h4>Start here</h4>
-        <p class="small"><a href={`${base}software-development/`}>Product development</a></p>
+        <p class="small"><a href={`${base}software-development/`}>Software development</a></p>
         <p class="small"><a href={`${base}courses/`}>IT training</a></p>
+        <p class="small"><a href={`${base}workshops/`}>Workshops</a></p>
       </div>
     )}
 
@@ -67,8 +70,8 @@ const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
     )}
   </div>
   <div class="container small">
-    © {year} AR INFOTEK. All rights reserved.
+    © {year} AR INFOTEK. All rights reserved. · Hosur, Tamil Nadu, India
     {mode === 'development' && <> · <a href={`${base}courses/`}>Looking for IT Training?</a></>}
-    {mode === 'training' && <> · <a href={`${base}software-development/`}>Need product development?</a></>}
+    {mode === 'training' && <> · <a href={`${base}software-development/`}>Need software development?</a></>}
   </div>
 </footer>
