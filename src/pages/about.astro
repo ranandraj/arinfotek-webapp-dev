@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const verticals = [
+const practices = [
   { title: 'Software Development', text: 'Building websites, web applications, business software and custom digital solutions.', href: `${base}software-development/` },
   { title: 'IT Training', text: 'Training students, graduates and professionals in practical, industry-relevant technology skills.', href: `${base}courses/` },
 ];
@@ -18,21 +18,21 @@ const technologies = [
   'Python · Pandas · Machine Learning · Power BI · AI Applications',
 ];
 ---
-<BaseLayout title="About | AR INFOTEK" description="AR INFOTEK is a technology company with two verticals: software development and industry-focused IT training.">
+<BaseLayout title="About | AR INFOTEK" description="AR INFOTEK is a technology company with two practices: software development and industry-focused IT training.">
   <section class="hero">
     <div class="container">
       <span class="tag">About AR INFOTEK</span>
       <h1>Practical Technology. Real Implementation.</h1>
-      <p>AR INFOTEK is a technology company with two equally important verticals: software development and IT training. We help businesses build useful digital solutions and help people develop practical technology skills.</p>
+      <p>AR INFOTEK is a technology company with two equally important practices: software development and IT training. We help businesses build useful digital solutions and help people develop practical technology skills.</p>
       <p class="location-line">Hosur, Tamil Nadu, India — Serving businesses, students and professionals</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2>One company. Two focused verticals.</h2>
+      <h2>One company. Two focused practices.</h2>
       <div class="grid two">
-        {verticals.map((item) => (
+        {practices.map((item) => (
           <div class="card service-card">
             <h3>{item.title}</h3>
             <p>{item.text}</p>
