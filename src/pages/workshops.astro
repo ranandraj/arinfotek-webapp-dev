@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const programs = [
+  { title: 'Industry-Oriented Workshops', text: '1 to 3-day technical workshops on emerging technologies, tools and application development.' },
+  { title: 'Internship Programs', text: 'Structured internships with practical assignments, project development, mentor guidance and technical exposure.' },
+  { title: 'Faculty Development Programs', text: 'Technical FDPs designed to help faculty learn modern technologies and tools.' },
+  { title: 'Project Mentoring', text: 'Guidance for academic projects, capstone projects, application development and implementation.' },
+];
+const audiences = [
+  'Students: build programming foundations and project skills.',
+  'Graduates: develop job-oriented technical skills.',
+  'Professionals: upgrade skills and learn new technologies.',
+  'Institutions: conduct workshops, FDPs and value-added courses.',
+];
+---
+<BaseLayout title="Workshops & Internships | AR INFOTEK" description="Industry-oriented workshops, internships, faculty development programs and project mentoring by AR INFOTEK.">
+  <section class="hero">
+    <div class="container">
+      <span class="tag">Workshops, Internships & Institutional Programs</span>
+      <h1>Industry-Oriented Learning Experiences.</h1>
+      <p>We work with students and educational institutions to deliver practical technology programs that complement academic learning and prepare participants for real development environments.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#programs">Explore programs</a>
+        <a class="btn ghost" href={`${base}internship/`}>View internship</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="programs">
+    <div class="container">
+      <h2>Practical formats for every learning goal.</h2>
+      <div class="grid four">
+        {programs.map((item) => (
+          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container split-section">
+      <div>
+        <h2>Training for Every Stage.</h2>
+        <ul class="checks">
+          {audiences.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>Plan a program with us</h3>
+        <p>Share your audience, duration and technology focus. We will suggest a practical format, schedule and delivery plan.</p>
+        <LeadForm interest="Workshops & Institutional Programs" heading="Plan a workshop or internship" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
