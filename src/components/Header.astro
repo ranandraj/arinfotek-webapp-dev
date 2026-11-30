@@ -2,7 +2,7 @@
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const path = Astro.url.pathname;
 const relativePath = path.startsWith(base) ? `/${path.slice(base.length)}` : path;
-const trainingPrefixes = ['/courses/', '/batches/', '/internship/', '/placement/', '/testimonials/', '/faq/', '/blog/', '/signup/student/', '/login/student/', '/dashboard/student/'];
+const trainingPrefixes = ['/courses/', '/batches/', '/internship/', '/workshops/', '/placement/', '/testimonials/', '/faq/', '/blog/', '/signup/student/', '/login/student/', '/dashboard/student/'];
 const developmentPrefixes = ['/software-development/', '/case-studies/', '/signup/customer/', '/login/customer/', '/dashboard/customer/', '/contact/'];
 const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
   ? 'training'
@@ -16,9 +16,11 @@ const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
       <img src={`${base}logo2.webp`} onerror={`this.onerror=null;this.src='${base}logo2.png'`} alt="AR INFOTEK" />
     </a>
     <nav class="nav">
+      <a href={base}>Home</a>
+
       {mode !== 'training' && (
         <div class="has-dropdown">
-          <a href={`${base}software-development/`}>Product Development <span class="caret">▾</span></a>
+          <a href={`${base}software-development/`}>Software Development <span class="caret">▾</span></a>
           <div class="nav-menu">
             <a href={`${base}software-development/`}>Overview</a>
             <a href={`${base}case-studies/`}>Case Studies</a>
@@ -38,7 +40,6 @@ const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
             <a href={`${base}courses/cloud-devops/`}>Cloud & DevOps</a>
             <a href={`${base}courses/cybersecurity/`}>Cybersecurity</a>
             <a href={`${base}batches/`}>Upcoming batches</a>
-            <a href={`${base}internship/`}>Internship</a>
             <a href={`${base}placement/`}>Placement & Hiring</a>
             <a href={`${base}pricing/#training-plans`}>Training pricing</a>
             <a href={`${base}testimonials/`}>Testimonials</a>
@@ -48,10 +49,10 @@ const mode = trainingPrefixes.some((prefix) => relativePath.startsWith(prefix))
         </div>
       )}
 
+      <a href={`${base}internship/`}>Internships</a>
+      <a href={`${base}workshops/`}>Workshops</a>
+      <a href={`${base}about/`}>About</a>
       <a href={`${base}contact/`}>Contact</a>
-
-      {mode === 'development' && <a class="nav-switch" href={`${base}courses/`}>Looking for IT Training?</a>}
-      {mode === 'training' && <a class="nav-switch" href={`${base}software-development/`}>Need product development?</a>}
 
       {mode === 'development' && <a class="btn" href={`${base}login/customer/`}>Customer Login</a>}
       {mode === 'training' && <a class="btn" href={`${base}login/student/`}>Student Login</a>}
