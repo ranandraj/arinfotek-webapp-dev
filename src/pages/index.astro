@@ -72,10 +72,10 @@ const selectedWork = [
 ];
 
 const technologies = [
-  { title: 'Development', items: 'Python · JavaScript · React · Node.js · HTML · CSS · Tailwind CSS' },
-  { title: 'Backend & Databases', items: 'Flask · Express.js · REST APIs · PostgreSQL · MySQL' },
-  { title: 'Cloud & DevOps', items: 'AWS · Docker · Git · GitHub · Linux · CI/CD' },
-  { title: 'Data & AI', items: 'Python · Pandas · Machine Learning · Power BI · AI Applications' },
+  { title: 'Development', items: ['Python', 'JavaScript', 'React', 'Node.js', 'HTML', 'CSS', 'Tailwind CSS'] },
+  { title: 'Backend & Databases', items: ['Flask', 'Express.js', 'REST APIs', 'PostgreSQL', 'MySQL'] },
+  { title: 'Cloud & DevOps', items: ['AWS', 'Docker', 'Git', 'GitHub', 'Linux', 'CI/CD'] },
+  { title: 'Data & AI', items: ['Pandas', 'Machine Learning', 'Power BI', 'AI Applications'] },
 ];
 
 const reasons = [
@@ -97,6 +97,9 @@ const feedback = [
   { quote: 'Python, Pandas and model building gave me true end-to-end data science skills.', who: 'Vikram Rao', role: 'Data Analyst' },
   { quote: 'Docker, Kubernetes and CI/CD practice made real deployments feel easy.', who: 'Neha Sharma', role: 'DevOps Engineer' },
 ];
+
+const mockBars = [38, 62, 48, 78, 55, 90];
+const terminalLines = ['$ run project-lab --topic cloud', '✓ environment ready', '✓ deployed container', '✓ capstone submitted'];
 ---
 <BaseLayout
   title="AR INFOTEK | Software Development & IT Training"
@@ -109,10 +112,15 @@ const feedback = [
         <h1>Building Software. Developing Skills.</h1>
         <p>We build practical software solutions for businesses and deliver industry-focused IT training for students, graduates, and professionals.</p>
         <p>From custom web applications and business automation to hands-on technology training, AR INFOTEK helps businesses grow and people build their careers.</p>
+        <div class="hero-proof">
+          <span>Business software</span>
+          <span>Live mentor-led training</span>
+          <span>Hosur, India</span>
+        </div>
         <div class="hero-actions small">
           <a class="btn ghost" href={`${base}contact/`}>Talk to us</a>
         </div>
-        <p class="location-line">Hosur, Tamil Nadu, India — Serving businesses, students and professionals</p>
+        <p class="location-line">Serving businesses, students and professionals</p>
       </div>
       <div class="hero-choice-panel">
         <span class="eyebrow">Choose your path</span>
@@ -138,25 +146,44 @@ const feedback = [
             <div class="chip-row">
               {service.chips.map((chip) => <span>{chip}</span>)}
             </div>
-            <a class="btn outline" href={service.href}>Explore {service.title}</a>
+            <a class="text-link" href={service.href}>Explore {service.title} →</a>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="software-development">
+  <section class="section section-dev" id="software-development">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Software Development</span>
         <h2>Software That Solves Real Business Problems.</h2>
         <p>We develop reliable, user-friendly software that helps businesses manage operations, improve workflows, and serve customers better. Whether you need a new website, a business application, or a system to automate your daily processes, we build solutions around your needs.</p>
       </div>
-      <div class="grid four">
-        {softwareServices.map((item) => (
-          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
-        ))}
+
+      <div class="split-section feature-split">
+        <div class="service-stack">
+          {softwareServices.map((item, index) => (
+            <div class="service-line">
+              <span class="service-index">{String(index + 1).padStart(2, '0')}</span>
+              <div><strong>{item.title}</strong><p>{item.text}</p></div>
+            </div>
+          ))}
+        </div>
+        <div class="product-mockup" aria-hidden="true">
+          <div class="mock-top"><span></span><span></span><span></span><strong>Operations</strong></div>
+          <div class="mock-body">
+            <div class="mock-side"><span>Overview</span><span>Reports</span><span>Team</span><span>Settings</span></div>
+            <div class="mock-main">
+              <div class="mock-kpis"><div><small>Orders</small><strong>128</strong></div><div><small>Open</small><strong>24</strong></div></div>
+              <div class="mock-chart">
+                {mockBars.map((height) => <span style={`height:${height}%`}></span>)}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
       <div class="split-section approach-layout">
         <div>
           <h3>Our Development Approach</h3>
@@ -167,24 +194,38 @@ const feedback = [
         <div class="card cta-inline">
           <h3>Need a software solution?</h3>
           <p>Tell us what your business needs to manage, automate or improve.</p>
-          <a class="btn" href={`${base}contact/`}>Discuss Your Software Requirement</a>
+          <a class="btn blue" href={`${base}contact/`}>Discuss Your Software Requirement</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="it-training">
+  <section class="section section-training" id="it-training">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">IT Training</span>
         <h2>Learn Technology by Building.</h2>
         <p>Our training programs focus on practical skills, guided implementation and project-based learning. We help students and professionals develop the technical knowledge and confidence needed to work with modern technologies.</p>
       </div>
-      <div class="grid four">
-        {trainingAreas.map((item) => (
-          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
-        ))}
+
+      <div class="split-section feature-split reverse">
+        <div class="training-mockup" aria-hidden="true">
+          <div class="mock-top orange"><span></span><span></span><span></span><strong>Live Lab</strong></div>
+          <div class="terminal">
+            {terminalLines.map((line) => <p>{line}</p>)}
+          </div>
+          <div class="mock-footer">Mentor guided · Live labs · Capstone</div>
+        </div>
+        <div class="service-stack">
+          {trainingAreas.map((item, index) => (
+            <div class="service-line">
+              <span class="service-index warm">{String(index + 1).padStart(2, '0')}</span>
+              <div><strong>{item.title}</strong><p>{item.text}</p></div>
+            </div>
+          ))}
+        </div>
       </div>
+
       <div class="split-section approach-layout">
         <div>
           <h3>Training for Every Stage</h3>
@@ -201,23 +242,26 @@ const feedback = [
     </div>
   </section>
 
-  <section class="section alt" id="workshops-internships">
+  <section class="section section-training-soft" id="workshops-internships">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Workshops, Internships & Institutional Programs</span>
         <h2>Industry-Oriented Learning Experiences.</h2>
         <p>We work with students and educational institutions to deliver practical technology programs that complement academic learning and prepare participants for real development environments.</p>
       </div>
-      <div class="grid four">
-        {institutional.map((item) => (
-          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
+      <div class="grid two">
+        {institutional.map((item, index) => (
+          <div class="card program-card">
+            <span class="program-mark">{String(index + 1).padStart(2, '0')}</span>
+            <div><h3>{item.title}</h3><p>{item.text}</p></div>
+          </div>
         ))}
       </div>
-      <div class="hero-actions"><a class="btn" href={`${base}workshops/`}>Explore Workshops & Internships</a></div>
+      <div class="hero-actions"><a class="text-link" href={`${base}workshops/`}>Explore Workshops & Internships →</a></div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-proof">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Selected Software Work</span>
@@ -227,17 +271,18 @@ const feedback = [
       <div class="grid three">
         {selectedWork.map((item) => (
           <div class="card engagement-card">
+            <span class="proof-label">Pattern</span>
             <h3>{item.title}</h3>
             <div class="engagement-outcome">{item.text}</div>
             <span class="engagement-stack">{item.stack}</span>
-            <p><a href={`${base}case-studies/`}>View case pattern →</a></p>
+            <a class="text-link" href={`${base}case-studies/`}>View case pattern →</a>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="technologies">
+  <section class="section" id="technologies">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Our Technologies</span>
@@ -246,13 +291,18 @@ const feedback = [
       </div>
       <div class="grid four">
         {technologies.map((item) => (
-          <div class="card tech-card"><h3>{item.title}</h3><p class="tech-list">{item.items}</p></div>
+          <div class="card tech-card">
+            <h3>{item.title}</h3>
+            <div class="tech-pills">
+              {item.items.map((tech) => <span>{tech}</span>)}
+            </div>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section" id="why-ar-infotek">
+  <section class="section section-dark" id="why-ar-infotek">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Why AR INFOTEK?</span>
@@ -260,7 +310,7 @@ const feedback = [
       </div>
       <div class="grid four">
         {reasons.map((item) => (
-          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
+          <div class="dark-card"><h3>{item.title}</h3><p>{item.text}</p></div>
         ))}
       </div>
     </div>
@@ -288,14 +338,14 @@ const feedback = [
       </div>
       <div class="grid three">
         {feedback.map((item) => (
-          <div class="card"><p class="quote">“{item.quote}”</p><div class="who">{item.who}</div><p class="small">{item.role}</p></div>
+          <div class="card feedback-card"><p class="quote">“{item.quote}”</p><div class="who">{item.who}</div><p class="small">{item.role}</p></div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="container cta-panel">
+  <section class="section cta-section">
+    <div class="container cta-panel dark">
       <div>
         <span class="eyebrow">Final CTA</span>
         <h2>Have an Idea? Need a Skill?</h2>
@@ -303,7 +353,7 @@ const feedback = [
       </div>
       <div class="hero-actions">
         <a class="btn" href={`${base}contact/`}>Start a Software Project</a>
-        <a class="btn outline" href={`${base}courses/`}>Find Your Training Program</a>
+        <a class="btn outline light" href={`${base}courses/`}>Find Your Training Program</a>
       </div>
     </div>
     <div class="container closing-brand">
