@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const verticals = [
+  { title: 'Software Development', text: 'Building websites, web applications, business software and custom digital solutions.', href: `${base}software-development/` },
+  { title: 'IT Training', text: 'Training students, graduates and professionals in practical, industry-relevant technology skills.', href: `${base}courses/` },
+];
+const reasons = [
+  { title: 'Practical Approach', text: 'We focus on implementation, coding, testing and actual working projects.' },
+  { title: 'Requirement-Based Solutions', text: 'We design software and training programs based on your requirements and goals.' },
+  { title: 'Mentor-Guided Learning', text: 'Get guidance while working through concepts, implementation and technical challenges.' },
+  { title: 'Development to Deployment', text: 'Learn and build with practical exposure to tools, development workflows and deployment.' },
+];
+const technologies = [
+  'Python · JavaScript · React · Node.js · HTML · CSS · Tailwind CSS',
+  'Flask · Express.js · REST APIs · PostgreSQL · MySQL',
+  'AWS · Docker · Git · GitHub · Linux · CI/CD',
+  'Python · Pandas · Machine Learning · Power BI · AI Applications',
+];
+---
+<BaseLayout title="About | AR INFOTEK" description="AR INFOTEK is a technology company with two verticals: software development and industry-focused IT training.">
+  <section class="hero">
+    <div class="container">
+      <span class="tag">About AR INFOTEK</span>
+      <h1>Practical Technology. Real Implementation.</h1>
+      <p>AR INFOTEK is a technology company with two equally important verticals: software development and IT training. We help businesses build useful digital solutions and help people develop practical technology skills.</p>
+      <p class="location-line">Hosur, Tamil Nadu, India — Serving businesses, students and professionals</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>One company. Two focused verticals.</h2>
+      <div class="grid two">
+        {verticals.map((item) => (
+          <div class="card service-card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <a class="btn outline" href={item.href}>Explore {item.title}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2>Why AR INFOTEK?</h2>
+      <div class="grid four">
+        {reasons.map((item) => (
+          <div class="card"><h3>{item.title}</h3><p>{item.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Working with Modern Technologies.</h2>
+      <div class="grid four">
+        {technologies.map((item) => (
+          <div class="card tech-card"><p class="tech-list">{item}</p></div>
+        ))}
+      </div>
+      <div class="hero-actions"><a class="btn" href={`${base}contact/`}>Work with us</a></div>
+    </div>
+  </section>
+</BaseLayout>
